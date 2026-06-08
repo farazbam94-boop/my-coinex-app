@@ -1,0 +1,16 @@
+name: Build APK
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buildozer Action
+        uses: ArtemGovorov/buildozer-action@v1
+        with:
+          command: buildozer --allow-root -v android debug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CoinEx_App_File
+          path: bin/*.apk
